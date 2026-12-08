@@ -1,0 +1,39 @@
+{% extends 'gallery/base.html' %}
+{% load gallery_tags %}
+
+{% block title %}Главная — Городская галерея{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Добро пожаловать в городскую галерею</h1>
+    <p>
+        В фонде галереи собрано <strong>{% total_exhibits %}</strong> экспонатов
+        и организовано <strong>{% total_exhibitions %}</strong> выставок.
+        Изучайте каталог, знакомьтесь с произведениями и записывайте группы
+        на экскурсии онлайн.
+    </p>
+    <div class="stats">
+        <div class="stat"><b>{% total_exhibits %}</b>экспонатов в фонде</div>
+        <div class="stat"><b>{% total_exhibitions %}</b>выставок</div>
+    </div>
+    <p style="margin-top:18px;">
+        <a class="btn btn-primary" href="{% url 'gallery:exhibit_list' %}">Перейти в каталог</a>
+        <a class="btn" href="{% url 'gallery:tour_create' %}">Записаться на экскурсию</a>
+    </p>
+</section>
+
+<div class="grid">
+    <section>
+        <h2>Выставки</h2>
+        {% show_upcoming_exhibitions 3 %}
+    </section>
+    <section>
+        <h2>Как нас найти</h2>
+        <div class="card">
+            <p><strong>Адрес:</strong> г. Абакан, ул. Пушкина, 1</p>
+            <p><strong>Часы работы:</strong> вторник — воскресенье, 10:00–18:00</p>
+            <p><strong>Телефон:</strong> +7 (3902) 00-00-00</p>
+        </div>
+    </section>
+</div>
+{% endblock %}

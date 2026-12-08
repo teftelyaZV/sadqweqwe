@@ -1,0 +1,32 @@
+{% extends 'gallery/base.html' %}
+{% load gallery_tags %}
+
+{% block title %}{{ exhibit.title }}{% endblock %}
+
+{% block content %}
+<ul class="breadcrumbs">
+    <li><a href="{% url 'gallery:index' %}">Главная</a></li>
+    <li><a href="{% url 'gallery:exhibit_list' %}">Экспонаты</a></li>
+    <li>{{ exhibit.title }}</li>
+</ul>
+
+<div class="card">
+    <h2>{{ exhibit.title }}</h2>
+    <p><strong>Автор:</strong> {{ exhibit.author }}</p>
+    <p>
+        <strong>Год создания:</strong>
+        {{ exhibit.creation_year|default:"не указан" }}
+        {% if exhibit.creation_year %}— {{ exhibit.creation_year|century }}{% endif %}
+    </p>
+    <p><strong>Техника исполнения:</strong> {{ exhibit.technique }}</p>
+    <p><strong>Размещение:</strong> {{ exhibit.hall }} ({{ exhibit.hall.theme }})</p>
+    <p><strong>Добавлен в каталог:</strong> {{ exhibit.created_at|date:"d.m.Y H:i" }}</p>
+    <hr style="border:none; border-top:1px solid #e4e1d7; margin:18px 0;">
+    <p>{{ exhibit.description|default:"Описание отсутствует."|linebreaksbr }}</p>
+    <div class="actions" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;">
+        <a class="btn" href="{% url 'gallery:exhibit_list' %}">← К каталогу</a>
+        <a class="btn btn-primary" href="{% url 'gallery:exhibit_update' exhibit.pk %}">Изменить</a>
+        <a class="btn btn-danger" href="{% url 'gallery:exhibit_delete' exhibit.pk %}">Удалить</a>
+    </div>
+</div>
+{% endblock %}

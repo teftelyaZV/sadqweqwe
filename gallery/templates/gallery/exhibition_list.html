@@ -1,0 +1,54 @@
+{% extends 'gallery/base.html' %}
+
+{% block title %}Выставки{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+    <h2>Выставки галереи</h2>
+    <a class="btn btn-primary" href="{% url 'gallery:tour_create' %}">+ Записаться на экскурсию</a>
+</div>
+
+<form class="filter-panel" method="get">
+    <div class="filter-grid">
+        <div>
+            <label for="date">Дата проведения</label>
+            <input type="date" id="date" name="date" value="{{ request.GET.date }}">
+        </div>
+        <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" type="submit">Показать</button>
+            {% if request.GET.date %}<a class="btn" href="{% url 'gallery:exhibition_list' %}">Сбросить</a>{% endif %}
+        </div>
+    </div>
+</form>
+
+{% if exhibitions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Выставка</th>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
+                <th>Экспонаты</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for exhibition in exhibitions %}
+                <tr>
+                    <td><strong>{{ exhibition.title }}</strong></td>
+                    <td>{{ exhibition.start_date|date:"d.m.Y" }}</td>
+                    <td>{{ exhibition.end_date|date:"d.m.Y" }}</td>
+                    <td>
+                        {% for exhibit in exhibition.exhibits.all %}
+                            <span class="badge">{{ exhibit.title }}</span>
+                        {% empty %}
+                            <span class="muted">Экспонаты не привязаны</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-error">На указанную дату выставок не найдено.</div>
+{% endif %}
+{% endblock %}

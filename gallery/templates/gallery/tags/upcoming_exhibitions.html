@@ -1,0 +1,11 @@
+<div class="card">
+    {% for exhibition in exhibitions %}
+        <p style="margin:0 0 10px;">
+            <strong>{{ exhibition.title }}</strong><br>
+            <span class="muted">{{ exhibition.start_date|date:"d.m.Y" }} — {{ exhibition.end_date|date:"d.m.Y" }}</span>
+        </p>
+    {% empty %}
+        <p class="muted">Выставок пока нет.</p>
+    {% endfor %}
+    <a class="btn" href="{% url 'gallery:exhibition_list' %}">Все выставки</a>
+</div>

@@ -1,0 +1,76 @@
+{% extends 'gallery/base.html' %}
+{% load gallery_tags %}
+
+{% block title %}Каталог экспонатов{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+    <h2>Каталог экспонатов <span class="muted">(всего: {% total_exhibits %})</span></h2>
+    <a class="btn btn-primary" href="{% url 'gallery:exhibit_create' %}">+ Добавить экспонат</a>
+</div>
+
+<form class="filter-panel" method="get">
+    <div class="filter-grid">
+        <div>
+            {{ filter_form.q.label_tag }}
+            {{ filter_form.q }}
+        </div>
+        <div>
+            {{ filter_form.hall.label_tag }}
+            {{ filter_form.hall }}
+        </div>
+        <div>
+            {{ filter_form.year_from.label_tag }}
+            {{ filter_form.year_from }}
+        </div>
+        <div>
+            {{ filter_form.year_to.label_tag }}
+            {{ filter_form.year_to }}
+        </div>
+        <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" type="submit">Применить</button>
+            <a class="btn" href="{% url 'gallery:exhibit_list' %}">Сбросить</a>
+        </div>
+    </div>
+</form>
+
+<div class="grid">
+    {% for exhibit in exhibits %}
+        <article class="card">
+            <h3>{{ exhibit.title }}</h3>
+            <div class="meta">
+                {{ exhibit.author }},
+                {{ exhibit.creation_year|default:"год неизвестен" }}
+                {% if exhibit.creation_year %}({{ exhibit.creation_year|century }}){% endif %}
+            </div>
+            <p>{{ exhibit.description|default:"Описание отсутствует."|truncatechars:120 }}</p>
+            <p><span class="badge">{{ exhibit.hall }}</span></p>
+            <div class="actions">
+                <a class="btn btn-primary" href="{% url 'gallery:exhibit_detail' exhibit.pk %}">Подробнее</a>
+                <a class="btn" href="{% url 'gallery:exhibit_update' exhibit.pk %}">Изменить</a>
+                <a class="btn" href="{% url 'gallery:exhibit_delete' exhibit.pk %}">Удалить</a>
+            </div>
+        </article>
+    {% empty %}
+        <div class="alert alert-error">По вашему запросу ничего не найдено.</div>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+    <ul class="pagination">
+        {% if page_obj.has_previous %}
+            <li>
+                <a class="btn"
+                   href="?page={{ page_obj.previous_page_number }}{{ query_suffix }}">← Назад</a>
+            </li>
+        {% endif %}
+        <li><span class="btn">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+            <li>
+                <a class="btn"
+                   href="?page={{ page_obj.next_page_number }}{{ query_suffix }}">Вперёд →</a>
+            </li>
+        {% endif %}
+    </ul>
+{% endif %}
+{% endblock %}
